@@ -42,13 +42,14 @@ public class MybatisGeneratorSettingUI extends JDialog {
     private JCheckBox annotationDAOBox = new JCheckBox("Repository-Annotation(Repository注解)");
     private JCheckBox useDAOExtendStyleBox = new JCheckBox("Parent-Interface(Dao公共父接口)");
     private JCheckBox jsr310SupportBox = new JCheckBox("JSR310: Date and Time API");
-    private JCheckBox annotationBox = new JCheckBox("JPA-Annotation(JPA注解)");
+    private JCheckBox jpaAnnotationBox = new JCheckBox("JPA-Annotation(JPA注解)");
     private JCheckBox useActualColumnNamesBox = new JCheckBox("Actual-Column(实际的列名)");
     private JCheckBox useTableNameAliasBox = new JCheckBox("Use-Alias(启用别名查询)");
     private JCheckBox useExampleBox = new JCheckBox("Use-Example");
     private JCheckBox offsetLimitBox = new JCheckBox("Page(分页，需开启Use-Example)");
     private JCheckBox needForUpdateBox = new JCheckBox("Add-ForUpdate(需开启Use-Example)");
-    private JCheckBox useLombokBox = new JCheckBox("Use-Lombok");
+    private JCheckBox useLombokDataBox = new JCheckBox("Use-Lombok-Data");
+    private JCheckBox useLombokAccessorsBox = new JCheckBox("Use-Lombok-Accessors");
 
     private PersistentConfig config;
 
@@ -149,20 +150,22 @@ public class MybatisGeneratorSettingUI extends JDialog {
         /**
          * options panel
          */
-        JBPanel optionsPanel = new JBPanel(new GridLayout(5, 5, 5, 5));
+        JBPanel optionsPanel = new JBPanel(new GridLayout(0, 4, 5, 5));
         optionsPanel.setBorder(BorderFactory.createTitledBorder("options panel"));
 
         /**
          * Default selected
          **/
-        useLombokBox.setSelected(true);
+        useLombokDataBox.setSelected(true);
+        useLombokAccessorsBox.setSelected(false);
         commentBox.setSelected(true);
         overrideJavaBox.setSelected(true);
         overrideXMLBox.setSelected(true);
         useSchemaPrefixBox.setSelected(true);
         annotationDAOBox.setSelected(true);
 
-        optionsPanel.add(useLombokBox);
+        optionsPanel.add(useLombokDataBox);
+        optionsPanel.add(useLombokAccessorsBox);
         optionsPanel.add(commentBox);
         optionsPanel.add(useSchemaPrefixBox);
         optionsPanel.add(overrideJavaBox);
@@ -171,7 +174,7 @@ public class MybatisGeneratorSettingUI extends JDialog {
         optionsPanel.add(needToStringHashcodeEqualsBox);
         optionsPanel.add(useDAOExtendStyleBox);
         optionsPanel.add(jsr310SupportBox);
-        optionsPanel.add(annotationBox);
+        optionsPanel.add(jpaAnnotationBox);
         optionsPanel.add(useActualColumnNamesBox);
         optionsPanel.add(useTableNameAliasBox);
         optionsPanel.add(useExampleBox);
@@ -209,11 +212,12 @@ public class MybatisGeneratorSettingUI extends JDialog {
             annotationDAOBox.setSelected(config.isAnnotationDAO());
             useDAOExtendStyleBox.setSelected(config.isUseDAOExtendStyle());
             jsr310SupportBox.setSelected(config.isJsr310Support());
-            annotationBox.setSelected(config.isAnnotation());
+            jpaAnnotationBox.setSelected(config.isUseJpaAnnotation());
             useActualColumnNamesBox.setSelected(config.isUseActualColumnNames());
             useTableNameAliasBox.setSelected(config.isUseTableNameAlias());
             useExampleBox.setSelected(config.isUseExample());
-            useLombokBox.setSelected(config.isUseLombokPlugin());
+            useLombokDataBox.setSelected(config.isUseLombokData());
+            useLombokAccessorsBox.setSelected(config.isUseLombokAccessors());
         } else {
             modelPackageField.addFocusListener(new JTextFieldHintListener(modelPackageField, "generator"));
             daoPackageField.addFocusListener(new JTextFieldHintListener(daoPackageField, "generator"));
@@ -259,11 +263,12 @@ public class MybatisGeneratorSettingUI extends JDialog {
         config.setAnnotationDAO(annotationDAOBox.getSelectedObjects() != null);
         config.setUseDAOExtendStyle(useDAOExtendStyleBox.getSelectedObjects() != null);
         config.setJsr310Support(jsr310SupportBox.getSelectedObjects() != null);
-        config.setAnnotation(annotationBox.getSelectedObjects() != null);
+        config.setUseJpaAnnotation(jpaAnnotationBox.getSelectedObjects() != null);
         config.setUseActualColumnNames(useActualColumnNamesBox.getSelectedObjects() != null);
         config.setUseTableNameAlias(useTableNameAliasBox.getSelectedObjects() != null);
         config.setUseExample(useExampleBox.getSelectedObjects() != null);
-        config.setUseLombokPlugin(useLombokBox.getSelectedObjects() != null);
+        config.setUseLombokData(useLombokDataBox.getSelectedObjects() != null);
+        config.setUseLombokAccessors(useLombokAccessorsBox.getSelectedObjects() != null);
         initConfig.put(config.getName(), config);
         this.config.setInitConfig(initConfig);
     }
